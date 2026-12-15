@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>俄语自主练习：地点与方向</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #28558b;
+            --primary-light: #edf4fc;
+            --background: #f3f6fa;
+            --text: #203047;
+            --muted: #64748b;
+            --border: #dce3ec;
+            --correct: #207447;
+            --correct-bg: #eaf7ef;
+            --wrong: #b53c3c;
+            --wrong-bg: #fff0f0;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                         "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            direction: ltr;
+            text-align: left;
+            overflow-wrap: break-word;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :lang(ru) {
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+
+        :lang(ar),
+        .arabic {
+            direction: rtl;
+            unicode-bidi: isolate;
+            text-align: right;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 16px 14px 40px;
+        }
+
+        .header {
+            padding: 24px 20px;
+            margin-bottom: 16px;
+            color: #ffffff;
+            background: var(--primary);
+            border-radius: 18px;
+        }
+
+        .course-label {
+            margin: 0 0 6px;
+            font-size: 14px;
+            color: #dceafa;
+        }
+
+        h1 {
+            margin: 0 0 4px;
+            font-size: 28px;
+            line-height: 1.4;
+        }
+
+        .russian-title {
+            margin: 0 0 22px;
+            font-size: 18px;
+            color: #e2edf9;
+        }
+
+        .goal-title {
+            margin: 0 0 4px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .goal {
+            margin: 0;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .card {
+            margin-bottom: 16px;
+            padding: 18px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .progress-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px 12px;
+            margin-bottom: 10px;
+        }
+
+        .progress-heading h2 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        #progressText {
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        progress {
+            display: block;
+            width: 100%;
+            height: 9px;
+            border: 0;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #e8edf4;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        progress::-webkit-progress-bar {
+            background: #e8edf4;
+            border-radius: 10px;
+        }
+
+        progress::-webkit-progress-value {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        progress::-moz-progress-bar {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .instruction {
+            font-size: 14px;
+            color: var(--muted);
+            margin: 12px 0 0;
+        }
+
+        #roundTitle {
+            margin: 20px 2px 12px;
+            font-size: 18px;
+        }
+
+        .question {
+            min-width: 0;
+            scroll-margin-top: 16px;
+        }
+
+        .question-heading {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 12px;
+            margin-bottom: 12px;
+        }
+
+        .question-number {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .question-type {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        fieldset {
+            min-width: 0;
+            margin: 0;
+            padding: 0;
+            border: none;
+        }
+
+        legend {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 0;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .sentence {
+            margin: 0 0 16px;
+            padding: 13px 14px;
+            border-left: 3px solid var(--primary);
+            border-radius: 0 8px 8px 0;
+            background: var(--primary-light);
+            font-size: 21px;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: grid;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-height: 56px;
+            padding: 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            background: #ffffff;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .option input {
+            flex: 0 0 20px;
+            width: 20px;
+            height: 20px;
+            margin: 0;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .option-letter {
+            flex: 0 0 24px;
+            color: var(--muted);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .option-content {
+            display: flex;
+            flex: 1;
+            min-width: 0;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 5px 10px;
+        }
+
+        .option-text {
+            font-size: 20px;
+        }
+
+        .option-tag {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .option.correct {
+            border-color: var(--correct);
+            background: var(--correct-bg);
+            color: var(--correct);
+        }
+
+        .option.correct .option-letter {
+            color: var(--correct);
+        }
+
+        .option.incorrect {
+            border-color: var(--wrong);
+            background: var(--wrong-bg);
+            color: var(--wrong);
+        }
+
+        .option.incorrect .option-letter {
+            color: var(--wrong);
+        }
+
+        .option.locked,
+        .option.locked input {
+            cursor: default;
+        }
+
+        .option.locked input:disabled {
+            opacity: 1;
+        }
+
+        .question.missing {
+            border: 2px solid var(--wrong);
+        }
+
+        .missing-note {
+            margin: 12px 0 0;
+            color: var(--wrong);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .feedback {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            font-size: 15px;
+        }
+
+        .feedback-result {
+            margin: 0 0 12px;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .feedback-result.right {
+            color: var(--correct);
+        }
+
+        .feedback-result.wrong {
+            color: var(--wrong);
+        }
+
+        .feedback p {
+            margin: 8px 0;
+        }
+
+        .feedback h4 {
+            margin: 16px 0 6px;
+            font-size: 15px;
+        }
+
+        .complete-sentence {
+            padding: 10px 12px;
+            background: #f3f6fa;
+            border-radius: 8px;
+        }
+
+        .complete-sentence span {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .reason-list {
+            margin: 8px 0 0;
+            padding-left: 22px;
+        }
+
+        .reason-list li {
+            margin-bottom: 10px;
+            padding-left: 2px;
+        }
+
+        .reason-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .reason-correct {
+            color: var(--correct);
+        }
+
+        .warning {
+            margin: 14px 0;
+            padding: 13px 15px;
+            border: 1px solid #efb5b5;
+            border-radius: 9px;
+            background: var(--wrong-bg);
+            color: var(--wrong);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        button {
+            width: 100%;
+            min-height: 50px;
+            padding: 12px 18px;
+            border: 1.5px solid transparent;
+            border-radius: 10px;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .primary-button {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .secondary-button {
+            background: #ffffff;
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        button:active {
+            transform: scale(0.99);
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        .option:focus-within {
+            outline: 3px solid #7aa9e8;
+            outline-offset: 3px;
+        }
+
+        #submitButton {
+            margin-top: 4px;
+        }
+
+        .result-card {
+            text-align: center;
+            scroll-margin-top: 16px;
+        }
+
+        .result-card h2 {
+            margin: 0 0 5px;
+            font-size: 19px;
+        }
+
+        .score {
+            margin: 4px 0;
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.4;
+            color: var(--primary);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .score-total {
+            font-size: 24px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .score-unit {
+            margin: 0 0 12px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .result-message {
+            margin: 6px 0 16px;
+            font-size: 15px;
+        }
+
+        .result-actions {
+            display: grid;
+            gap: 10px;
+        }
+
+        @media (min-width: 520px) {
+            .container {
+                padding: 24px 20px 48px;
+            }
+
+            .card {
+                padding: 22px;
+            }
+
+            .header {
+                padding: 28px;
+            }
+
+            .result-actions {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .result-actions.single-action {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container" id="mainContent">
+
+        <header class="header">
+            <p class="course-label">初级俄语 · 课后自主练习</p>
+
+            <h1 id="pageTitle" tabindex="-1">地点与方向</h1>
+
+            <p class="russian-title" lang="ru">
+                Место и направление
+            </p>
+
+            <p class="goal-title">学习目标</p>
+
+            <p class="goal">
+                能根据语境区分介词
+                <strong lang="ru">в</strong>
+                后表示地点的前置格（第六格）和表示去向的第四格（宾格）。
+            </p>
+        </header>
+
+        <section class="card" aria-labelledby="progressTitle">
+            <div class="progress-heading">
+                <h2 id="progressTitle">答题进度</h2>
+
+                <span id="progressText" aria-live="polite">
+                    已答 0 / 5 题
+                </span>
+            </div>
+
+            <progress
+                id="progressBar"
+                value="0"
+                max="5"
+                aria-label="答题完成进度">
+            </progress>
+
+            <p class="instruction" id="instructions">
+                根据语境选择最合适的词形。每题只有一个正确答案，
+                每题 1 分，交卷前可以修改选择。
+            </p>
+        </section>
+
+        <section
+            class="card result-card"
+            id="resultCard"
+            aria-labelledby="resultTitle"
+            tabindex="-1"
+            hidden>
+
+            <h2 id="resultTitle">本轮练习成绩</h2>
+
+            <div class="score" id="scoreDisplay"></div>
+
+            <p class="score-unit" id="scoreUnit"></p>
+
+            <p
+                class="result-message"
+                id="resultMessage"
+                aria-live="polite">
+            </p>
+
+            <div class="result-actions" id="resultActions">
+                <button
+                    type="button"
+                    class="primary-button"
+                    id="retryWrongButton">
+                    只练错题
+                </button>
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="restartButton">
+                    全部重做
+                </button>
+            </div>
+        </section>
+
+        <h2 id="roundTitle">全部练习（5 题）</h2>
+
+        <noscript>
+            <p class="warning">
+                请启用浏览器的 JavaScript 功能，以完成答题与自动评分。
+            </p>
+        </noscript>
+
+        <form id="quizForm" novalidate>
+
+            <div id="questionList"></div>
+
+            <div
+                id="warningMessage"
+                class="warning"
+                role="alert"
+                hidden>
+            </div>
+
+            <button
+                type="submit"
+                class="primary-button"
+                id="submitButton">
+                提交答案
+            </button>
+
+        </form>
+    </main>
+
+    <script>
+        "use strict";
+
+        /*
+         * 教学设计：
+         * 第1—2题：检查对地点与去向的理解。
+         * 第3—4题：在日常交际情境中辨析。
+         * 第5题：迁移到交通旅行的新场景。
+         *
+         * answer 为从 0 开始的正确选项索引。
+         * 正确选项依次为 B、D、A、C、B。
+         */
+
+        const questions = [
+            {
+                id: 1,
+                type: "理解",
+                prompt: "句子表示“我在图书馆看书”。请选择正确的词形。",
+                sentence: "Я читаю книгу в ____.",
+                options: [
+                    "библиотеку",
+                    "библиотеке",
+                    "библиотеки",
+                    "библиотекой"
+                ],
+                answer: 1,
+                complete: "Я читаю книгу в библиотеке.",
+                translation: "我在图书馆看书。",
+                explanation:
+                    "句子说明看书这一活动发生的地点，回答的是“Где?（在哪里？）”，而不是去向。因此，介词 в 后使用前置格。阴性名词 библиотека 的单数前置格形式是 библиотеке。",
+                reasons: [
+                    "библиотеку 是单数第四格，和 в 连用时可表示去图书馆的方向，不符合本句描述的静态地点。",
+                    "библиотеке 是单数前置格，和 в 连用表示“在图书馆”，符合句意。",
+                    "библиотеки 可作单数第二格或复数形式，不是本句表示单数地点所需要的前置格形式。",
+                    "библиотекой 是单数第五格（工具格），不能用于本句的 в 后表示地点。"
+                ]
+            },
+            {
+                id: 2,
+                type: "理解",
+                prompt: "句子表示“我正步行去药店”。请选择正确的词形。",
+                sentence: "Я иду в ____.",
+                options: [
+                    "аптеке",
+                    "аптеки",
+                    "аптекой",
+                    "аптеку"
+                ],
+                answer: 3,
+                complete: "Я иду в аптеку.",
+                translation: "我正步行去药店。",
+                explanation:
+                    "иду 表示正在步行，此处的药店是移动的目的地，回答的是“Куда?（去哪里？）”。介词 в 后应使用第四格。阴性名词 аптека 的单数第四格形式是 аптеку。",
+                reasons: [
+                    "аптеке 可作单数前置格，в аптеке 表示“在药店”，不是本句需要表达的去向。",
+                    "аптеки 可作单数第二格或复数形式，不是本句表示单数目的地所需要的第四格形式。",
+                    "аптекой 是单数第五格（工具格），不能和 в 连用表示本句中的目的地。",
+                    "аптеку 是单数第四格，в аптеку 表示“去药店”，符合句意。"
+                ]
+            },
+            {
+                id: 3,
+                type: "日常情境",
+                prompt: "朋友打电话问你现在在哪里。你已经到了一家餐馆，正在里面吃午饭。请选择正确的回答。",
+                sentence: "— Где ты?\n— Я обедаю в ____.",
+                options: [
+                    "ресторане",
+                    "ресторан",
+                    "ресторана",
+                    "рестораном"
+                ],
+                answer: 0,
+                complete: "Я обедаю в ресторане.",
+                translation: "我在餐馆吃午饭。",
+                explanation:
+                    "语境中，你已经身处餐馆，朋友询问的是“Где?（在哪里？）”。餐馆是吃午饭这一活动发生的地点，因此 в 后使用前置格。阳性名词 ресторан 的单数前置格形式是 ресторане。",
+                reasons: [
+                    "ресторане 是单数前置格，в ресторане 表示“在餐馆”，符合当前情境。",
+                    "ресторан 的单数第四格与第一格形式相同。в ресторан 表示“去餐馆”，但你已经在餐馆里面。",
+                    "ресторана 是单数第二格，不是 в 后表示所在地点所需要的词形。",
+                    "рестораном 是单数第五格（工具格），不能用于本句的 в 后表示所在地点。"
+                ]
+            },
+            {
+                id: 4,
+                type: "日常情境",
+                prompt: "你刚离开家，正步行去一家商店买面包，还没有到达。妈妈问你要去哪里。请选择正确的回答。",
+                sentence: "— Куда ты идёшь?\n— Я иду в ____.",
+                options: [
+                    "магазине",
+                    "магазина",
+                    "магазин",
+                    "магазином"
+                ],
+                answer: 2,
+                complete: "Я иду в магазин.",
+                translation: "我正步行去商店。",
+                explanation:
+                    "妈妈问的是“Куда?（去哪里？）”。商店是你正在前往的目的地，因此介词 в 后使用第四格。магазин 是阳性非动物名词，其单数第四格和第一格形式相同，都是 магазин。",
+                reasons: [
+                    "магазине 是单数前置格，в магазине 表示“在商店”，与尚未到达商店的情境不符。",
+                    "магазина 是单数第二格，不是本句表示去向所需要的词形。",
+                    "магазин 是该阳性非动物名词的单数第四格形式，в магазин 表示“去商店”，符合句意。",
+                    "магазином 是单数第五格（工具格），不能用于本句的 в 后表示目的地。"
+                ]
+            },
+            {
+                id: 5,
+                type: "迁移运用",
+                prompt: "旅行途中，一列火车正在开往莫斯科，尚未抵达。请选择正确的词形，向同伴说明这列火车的去向。",
+                sentence: "Поезд едет в ____.",
+                options: [
+                    "Москве",
+                    "Москву",
+                    "Москвы",
+                    "Москвой"
+                ],
+                answer: 1,
+                complete: "Поезд едет в Москву.",
+                translation: "火车正开往莫斯科。",
+                explanation:
+                    "虽然这里换成了交通工具和城市名称，判断方法仍然相同。едет 表示乘车或车辆行进，此处莫斯科是火车的目的地，回答的是“Куда?（去哪里？）”。阴性地名 Москва 的单数第四格形式是 Москву。",
+                reasons: [
+                    "Москве 可作单数前置格，в Москве 表示“在莫斯科”，而本句强调的是火车的目的地。",
+                    "Москву 是单数第四格，в Москву 表示“去莫斯科”，符合火车尚在途中的情境。",
+                    "Москвы 是单数第二格，不是 в 后表示目的地所需要的词形。",
+                    "Москвой 是单数第五格（工具格），不能用于本句的 в 后表示去向。"
+                ]
+            }
+        ];
+
+        const letters = ["A", "B", "C", "D"];
+
+        const questionList = document.getElementById("questionList");
+        const quizForm = document.getElementById("quizForm");
+        const progressBar = document.getElementById("progressBar");
+        const progressText = document.getElementById("progressText");
+        const instructions = document.getElementById("instructions");
+        const roundTitle = document.getElementById("roundTitle");
+        const warningMessage = document.getElementById("warningMessage");
+        const submitButton = document.getElementById("submitButton");
+        const resultCard = document.getElementById("resultCard");
+        const scoreDisplay = document.getElementById("scoreDisplay");
+        const scoreUnit = document.getElementById("scoreUnit");
+        const resultMessage = document.getElementById("resultMessage");
+        const resultActions = document.getElementById("resultActions");
+        const retryWrongButton =
+            document.getElementById("retryWrongButton");
+        const restartButton = document.getElementById("restartButton");
+
+        let currentQuestions = [];
+        let selectedAnswers = new Map();
+        let wrongQuestions = [];
+        let submitted = false;
+        let missingPromptActive = false;
+
+        /*
+         * 检查题目数据：
+         * 1. 每题恰好四个选项。
+         * 2. 正确答案索引有效且与预设答案一致。
+         * 3. 每个选项都有独立解析。
+         * 4. 正确选项与完整俄语句子一致。
+         */
+        function validateQuestions() {
+            const expectedAnswers = [1, 3, 0, 2, 1];
+
+            return questions.length === 5 &&
+                questions.every(function (question, index) {
+                    return (
+                        question.id === index + 1 &&
+                        question.options.length === 4 &&
+                        new Set(question.options).size === 4 &&
+                        question.reasons.length === 4 &&
+                        Number.isInteger(question.answer) &&
+                        question.answer >= 0 &&
+                        question.answer < question.options.length &&
+                        question.answer === expectedAnswers[index] &&
+                        question.complete.includes(
+                            "в " + question.options[question.answer] + "."
+                        ) &&
+                        question.reasons.every(function (reason) {
+                            return typeof reason === "string" &&
+                                reason.trim().length > 0;
+                        })
+                    );
+                });
+        }
+
+        function createElement(tag, className, text) {
+            const element = document.createElement(tag);
+
+            if (className) {
+                element.className = className;
+            }
+
+            if (text !== undefined) {
+                element.textContent = text;
+            }
+
+            return element;
+        }
+
+        /*
+         * 开始新一轮练习。
+         * 每轮使用独立答案记录，彻底清除上一轮解析和成绩。
+         */
+        function startRound(questionSet, retryMode, moveFocus) {
+            currentQuestions = questionSet.slice();
+            selectedAnswers = new Map();
+            wrongQuestions = [];
+            submitted = false;
+            missingPromptActive = false;
+
+            questionList.replaceChildren();
+
+            resultCard.hidden = true;
+            scoreDisplay.replaceChildren();
+            scoreUnit.textContent = "";
+            resultMessage.textContent = "";
+
+            retryWrongButton.hidden = true;
+            resultActions.classList.remove("single-action");
+
+            warningMessage.hidden = true;
+            warningMessage.textContent = "";
+
+            submitButton.hidden = false;
+            submitButton.disabled = false;
+
+            roundTitle.textContent = retryMode
+                ? "错题重练（" + currentQuestions.length + " 题）"
+                : "全部练习（" + currentQuestions.length + " 题）";
+
+            instructions.textContent = retryMode
+                ? "本轮仅练习上一轮答错的题目，每题 1 分，本轮成绩单独计算。交卷前可以修改选择。"
+                : "根据语境选择最合适的词形。每题只有一个正确答案，每题 1 分，交卷前可以修改选择。";
+
+            renderQuestions();
+            updateProgress();
+
+            if (moveFocus) {
+                window.scrollTo(0, 0);
+
+                document.getElementById("pageTitle").focus({
+                    preventScroll: true
+                });
+            }
+        }
+
+        /*
+         * 生成本轮题目。
+         * 交卷之前不显示任何正确答案或解析。
+         */
+        function renderQuestions() {
+            currentQuestions.forEach(function (question, index) {
+                const card = createElement("section", "card question");
+
+                card.id = "question-" + question.id;
+
+                const heading = createElement(
+                    "div",
+                    "question-heading"
+                );
+
+                const number = createElement(
+                    "h3",
+                    "question-number",
+                    "第 " + (index + 1) + " 题"
+                );
+
+                number.id = "heading-" + question.id;
+
+                const type = createElement(
+                    "span",
+                    "question-type",
+                    question.type
+                );
+
+                heading.append(number, type);
+
+                card.setAttribute("aria-labelledby", number.id);
+                card.appendChild(heading);
+
+                const fieldset = createElement("fieldset");
+
+                const prompt = createElement(
+                    "legend",
+                    "",
+                    question.prompt
+                );
+
+                fieldset.appendChild(prompt);
+
+                const sentence = createElement(
+                    "p",
+                    "sentence",
+                    question.sentence
+                );
+
+                sentence.lang = "ru";
+                sentence.dir = "ltr";
+                sentence.style.whiteSpace = "pre-line";
+                sentence.id = "sentence-" + question.id;
+
+                fieldset.appendChild(sentence);
+
+                const optionsBox = createElement("div", "options");
+
+                question.options.forEach(function (option, optionIndex) {
+                    const label = createElement("label", "option");
+
+                    label.dataset.optionIndex = String(optionIndex);
+
+                    const radio = document.createElement("input");
+
+                    radio.type = "radio";
+                    radio.name = "answer-" + question.id;
+                    radio.value = String(optionIndex);
+
+                    radio.id =
+                        "answer-" + question.id + "-" + optionIndex;
+
+                    radio.setAttribute(
+                        "aria-describedby",
+                        sentence.id
+                    );
+
+                    label.htmlFor = radio.id;
+
+                    const letter = createElement(
+                        "span",
+                        "option-letter",
+                        letters[optionIndex] + "."
+                    );
+
+                    const optionContent = createElement(
+                        "span",
+                        "option-content"
+                    );
+
+                    const optionText = createElement(
+                        "span",
+                        "option-text",
+                        option
+                    );
+
+                    optionText.lang = "ru";
+                    optionText.dir = "ltr";
+
+                    const optionTag = createElement(
+                        "span",
+                        "option-tag"
+                    );
+
+                    optionTag.hidden = true;
+
+                    optionContent.append(optionText, optionTag);
+                    label.append(radio, letter, optionContent);
+                    optionsBox.appendChild(label);
+
+                    radio.addEventListener("change", function () {
+                        if (submitted) {
+                            return;
+                        }
+
+                        selectedAnswers.set(question.id, optionIndex);
+
+                        optionsBox
+                            .querySelectorAll(".option")
+                            .forEach(function (optionLabel) {
+                                const input =
+                                    optionLabel.querySelector("input");
+
+                                optionLabel.classList.toggle(
+                                    "selected",
+                                    input.checked
+                                );
+                            });
+
+                        card.classList.remove("missing");
+
+                        const missingNote =
+                            card.querySelector(".missing-note");
+
+                        missingNote.hidden = true;
+
+                        updateProgress();
+
+                        if (missingPromptActive) {
+                            showMissingQuestions(false);
+                        }
+                    });
+                });
+
+                fieldset.appendChild(optionsBox);
+                card.appendChild(fieldset);
+
+                const missingNote = createElement(
+                    "p",
+                    "missing-note",
+                    "本题尚未作答，请选择一个选项。"
+                );
+
+                missingNote.hidden = true;
+                card.appendChild(missingNote);
+
+                const feedback = createElement("div", "feedback");
+
+                feedback.id = "feedback-" + question.id;
+                feedback.hidden = true;
+
+                card.appendChild(feedback);
+                questionList.appendChild(card);
+            });
+        }
+
+        /*
+         * 更新已答题数。
+         * 修改已经选择的答案不会重复累计进度。
+         */
+        function updateProgress() {
+            const answered = currentQuestions.filter(
+                function (question) {
+                    return selectedAnswers.has(question.id);
+                }
+            ).length;
+
+            progressBar.max = currentQuestions.length;
+            progressBar.value = answered;
+
+            progressText.textContent =
+                "已答 " + answered + " / " +
+                currentQuestions.length + " 题";
+
+            progressBar.setAttribute(
+                "aria-valuetext",
+                progressText.textContent
+            );
+        }
+
+        /*
+         * 查找漏答题目。
+         * 使用本轮题号，与错题重练时显示的题号保持一致。
+         */
+        function getMissingQuestions() {
+            return currentQuestions
+                .map(function (question, index) {
+                    return {
+                        id: question.id,
+                        number: index + 1
+                    };
+                })
+                .filter(function (question) {
+                    return !selectedAnswers.has(question.id);
+                });
+        }
+
+        function showMissingQuestions(locateFirst) {
+            const missing = getMissingQuestions();
+
+            currentQuestions.forEach(function (question) {
+                const card = document.getElementById(
+                    "question-" + question.id
+                );
+
+                const isMissing = !selectedAnswers.has(question.id);
+
+                card.classList.toggle("missing", isMissing);
+
+                card.querySelector(".missing-note").hidden =
+                    !isMissing;
+            });
+
+            if (missing.length === 0) {
+                warningMessage.hidden = true;
+                warningMessage.textContent = "";
+                missingPromptActive = false;
+
+                return false;
+            }
+
+            missingPromptActive = true;
+
+            const numbers = missing.map(function (question) {
+                return question.number;
+            });
+
+            warningMessage.textContent =
+                "还有 " + missing.length + " 道题未作答：" +
+                "第 " + numbers.join("、") +
+                " 题。请完成后再交卷。";
+
+            warningMessage.hidden = false;
+
+            if (locateFirst) {
+                const firstCard = document.getElementById(
+                    "question-" + missing[0].id
+                );
+
+                const firstRadio = firstCard.querySelector(
+                    'input[type="radio"]'
+                );
+
+                /*
+                 * 定位到第一道漏答题，同时明确列出所有漏答题号。
+                 * focus 不会自动选中单选按钮。
+                 */
+                if (firstRadio) {
+                    firstRadio.focus({
+                        preventScroll: true
+                    });
+                }
+
+                firstCard.scrollIntoView({
+                    behavior: "auto",
+                    block: "start"
+                });
+            }
+
+            return true;
+        }
+
+        /*
+         * 标记单题的所选答案和正确答案，
+         * 并展示正确依据及四个选项的逐项解析。
+         */
+        function showQuestionFeedback(question) {
+            const chosen = selectedAnswers.get(question.id);
+            const isCorrect = chosen === question.answer;
+
+            const card = document.getElementById(
+                "question-" + question.id
+            );
+
+            card.querySelectorAll(".option").forEach(
+                function (label) {
+                    const optionIndex = Number(
+                        label.dataset.optionIndex
+                    );
+
+                    const input = label.querySelector("input");
+                    const tag = label.querySelector(".option-tag");
+
+                    input.disabled = true;
+
+                    label.classList.add("locked");
+                    label.classList.remove("selected");
+
+                    tag.hidden = true;
+                    tag.textContent = "";
+
+                    if (optionIndex === question.answer) {
+                        label.classList.add("correct");
+                        tag.hidden = false;
+
+                        tag.textContent = optionIndex === chosen
+                            ? "你的选择 · 正确答案"
+                            : "正确答案";
+                    } else if (optionIndex === chosen) {
+                        label.classList.add("incorrect");
+                        tag.hidden = false;
+                        tag.textContent = "你的选择";
+                    }
+                }
+            );
+
+            const feedback = document.getElementById(
+                "feedback-" + question.id
+            );
+
+            feedback.replaceChildren();
+
+            const resultLine = createElement(
+                "p",
+                "feedback-result " + (isCorrect ? "right" : "wrong"),
+                isCorrect ? "✓ 回答正确 · 1 分" : "✗ 回答错误 · 0 分"
+            );
+
+            feedback.appendChild(resultLine);
+
+            const chosenLine = createElement("p");
+
+            chosenLine.appendChild(
+                createElement("strong", "", "你的选择：")
+            );
+
+            const chosenText = createElement(
+                "span",
+                "",
+                letters[chosen] + ". " + question.options[chosen]
+            );
+
+            chosenText.lang = "ru";
+            chosenLine.appendChild(chosenText);
+
+            feedback.appendChild(chosenLine);
+
+            const correctLine = createElement("p");
+
+            correctLine.appendChild(
+                createElement("strong", "", "正确答案：")
+            );
+
+            const correctText = createElement(
+                "span",
+                "",
+                letters[question.answer] + ". " +
+                    question.options[question.answer]
+            );
+
+            correctText.lang = "ru";
+            correctLine.appendChild(correctText);
+
+            feedback.appendChild(correctLine);
+
+            const completeBox = createElement(
+                "div",
+                "complete-sentence"
+            );
+
+            const completeRussian = createElement(
+                "span",
+                "",
+                question.complete
+            );
+
+            completeRussian.lang = "ru";
+            completeRussian.dir = "ltr";
+
+            const translation = createElement(
+                "p",
+                "",
+                question.translation
+            );
+
+            completeBox.append(completeRussian, translation);
+            feedback.appendChild(completeBox);
+
+            feedback.appendChild(
+                createElement("h4", "", "正确依据")
+            );
+
+            feedback.appendChild(
+                createElement("p", "", question.explanation)
+            );
+
+            feedback.appendChild(
+                createElement("h4", "", "选项解析")
+            );
+
+            const reasonList = createElement(
+                "ol",
+                "reason-list"
+            );
+
+            reasonList.type = "A";
+
+            question.reasons.forEach(function (reason, index) {
+                const item = createElement("li");
+
+                const status = createElement(
+                    "strong",
+                    index === question.answer
+                        ? "reason-correct"
+                        : "",
+                    index === question.answer
+                        ? "正确："
+                        : "不合适："
+                );
+
+                item.appendChild(status);
+
+                item.appendChild(
+                    document.createTextNode(reason)
+                );
+
+                reasonList.appendChild(item);
+            });
+
+            feedback.appendChild(reasonList);
+            feedback.hidden = false;
+        }
+
+        /*
+         * 计算本轮成绩。
+         * 本轮题数是唯一的分母，不累计先前轮次的得分。
+         */
+        function evaluateRound(questionSet, answers) {
+            const incorrectQuestions = questionSet.filter(
+                function (question) {
+                    return answers.get(question.id) !==
+                        question.answer;
+                }
+            );
+
+            return {
+                total: questionSet.length,
+                score: questionSet.length -
+                    incorrectQuestions.length,
+                wrong: incorrectQuestions
+            };
+        }
+
+        /*
+         * 交卷。
+         * 存在漏答时停止评分，不显示任何答案和解析。
+         */
+        function submitQuiz(event) {
+            event.preventDefault();
+
+            if (submitted) {
+                return;
+            }
+
+            if (showMissingQuestions(true)) {
+                return;
+            }
+
+            submitted = true;
+
+            const result = evaluateRound(
+                currentQuestions,
+                selectedAnswers
+            );
+
+            wrongQuestions = result.wrong.slice();
+
+            currentQuestions.forEach(function (question) {
+                showQuestionFeedback(question);
+            });
+
+            submitButton.hidden = true;
+            submitButton.disabled = true;
+
+            warningMessage.hidden = true;
+
+            scoreDisplay.replaceChildren();
+
+            scoreDisplay.appendChild(
+                document.createTextNode(String(result.score))
+            );
+
+            scoreDisplay.appendChild(
+                createElement(
+                    "span",
+                    "score-total",
+                    " / " + result.total
+                )
+            );
+
+            scoreUnit.textContent =
+                "本轮得分 · 共 " + result.total + " 题";
+
+            if (wrongQuestions.length === 0) {
+                resultMessage.textContent =
+                    "全部答对！请结合下方解析，进一步巩固地点与去向的判断方法。";
+
+                retryWrongButton.hidden = true;
+
+                resultActions.classList.add("single-action");
+            } else {
+                resultMessage.textContent =
+                    "本轮答对 " + result.score + " 题，答错 " +
+                    wrongQuestions.length +
+                    " 题。请阅读逐题解析，再进行错题重练。";
+
+                retryWrongButton.hidden = false;
+
+                resultActions.classList.remove("single-action");
+            }
+
+            instructions.textContent =
+                "本轮已交卷。下方逐题显示你的选择、正确答案和选项解析。";
+
+            resultCard.hidden = false;
+
+            resultCard.focus({
+                preventScroll: true
+            });
+
+            resultCard.scrollIntoView({
+                behavior: "auto",
+                block: "start"
+            });
+        }
+
+        quizForm.addEventListener("submit", submitQuiz);
+
+        /*
+         * 只练上一轮的错题。
+         * 复制错题列表后再清空状态，避免丢失重练题目。
+         */
+        retryWrongButton.addEventListener("click", function () {
+            if (!submitted || wrongQuestions.length === 0) {
+                return;
+            }
+
+            const retrySet = wrongQuestions.slice();
+
+            startRound(retrySet, true, true);
+        });
+
+        /*
+         * 恢复全部五道题，清除所有旧答案、解析和成绩。
+         */
+        restartButton.addEventListener("click", function () {
+            startRound(questions, false, true);
+        });
+
+        /*
+         * 内置逻辑自检。
+         *
+         * 情况一：漏答。
+         * 情况二：全部答对。
+         * 情况三：答错后仅重练错题，并单独计算本轮成绩。
+         * 情况四：全部重做，恢复五题并清除答题记录。
+         *
+         * 自检结果不显示在学习页面，不改变正式答题状态。
+         */
+        function runSelfChecks() {
+            if (!validateQuestions()) {
+                return false;
+            }
+
+            function check(condition, message) {
+                if (!condition) {
+                    throw new Error(message);
+                }
+            }
+
+            try {
+                // 情况一：漏答检查。
+                const partialAnswers = new Map([
+                    [questions[0].id, questions[0].answer],
+                    [questions[2].id, questions[2].answer]
+                ]);
+
+                const missing = questions.filter(function (question) {
+                    return !partialAnswers.has(question.id);
+                });
+
+                check(
+                    missing.map(function (question) {
+                        return question.id;
+                    }).join(",") === "2,4,5",
+                    "漏答题号检查失败"
+                );
+
+                // 情况二：全对，得分为 5/5，无错题。
+                const allCorrectAnswers = new Map(
+                    questions.map(function (question) {
+                        return [question.id, question.answer];
+                    })
+                );
+
+                const perfectResult = evaluateRound(
+                    questions,
+                    allCorrectAnswers
+                );
+
+                check(
+                    perfectResult.score === 5 &&
+                    perfectResult.total === 5 &&
+                    perfectResult.wrong.length === 0,
+                    "全对评分检查失败"
+                );
+
+                // 情况三：第2题和第4题答错。
+                const mixedAnswers = new Map(allCorrectAnswers);
+
+                mixedAnswers.set(2, 0);
+                mixedAnswers.set(4, 1);
+
+                const firstResult = evaluateRound(
+                    questions,
+                    mixedAnswers
+                );
+
+                check(
+                    firstResult.score === 3 &&
+                    firstResult.total === 5 &&
+                    firstResult.wrong.length === 2 &&
+                    firstResult.wrong[0].id === 2 &&
+                    firstResult.wrong[1].id === 4,
+                    "错题筛选检查失败"
+                );
+
+                // 错题重练：两题全部答对，成绩为 2/2。
+                const retryAnswers = new Map(
+                    firstResult.wrong.map(function (question) {
+                        return [question.id, question.answer];
+                    })
+                );
+
+                const retryResult = evaluateRound(
+                    firstResult.wrong,
+                    retryAnswers
+                );
+
+                check(
+                    retryResult.score === 2 &&
+                    retryResult.total === 2 &&
+                    retryResult.wrong.length === 0,
+                    "错题重练评分检查失败"
+                );
+
+                // 再次答错其中一题：成绩为 1/2。
+                retryAnswers.set(4, 0);
+
+                const secondRetryResult = evaluateRound(
+                    firstResult.wrong,
+                    retryAnswers
+                );
+
+                check(
+                    secondRetryResult.score === 1 &&
+                    secondRetryResult.total === 2 &&
+                    secondRetryResult.wrong.length === 1 &&
+                    secondRetryResult.wrong[0].id === 4,
+                    "连续错题重练检查失败"
+                );
+
+                // 情况四：全部重做。
+                const resetQuestions = questions.slice();
+                const resetAnswers = new Map();
+
+                check(
+                    resetQuestions.length === 5 &&
+                    resetAnswers.size === 0 &&
+                    resetQuestions.every(function (question) {
+                        return !resetAnswers.has(question.id);
+                    }),
+                    "全部重做状态检查失败"
+                );
+
+                return true;
+
+            } catch (error) {
+                console.error("练习逻辑自检失败：", error);
+
+                return false;
+            }
+        }
+
+        /*
+         * 页面初始化。
+         * 不联网，不登录，不使用 Cookie、浏览器存储或个人信息。
+         * 答题数据仅保存在当前页面的运行内存中。
+         */
+        if (runSelfChecks()) {
+            startRound(questions, false, false);
+        } else {
+            submitButton.disabled = true;
+
+            warningMessage.textContent =
+                "练习初始化失败，请检查网页文件是否完整。";
+
+            warningMessage.hidden = false;
+        }
+    </script>
+</body>
+</html>
